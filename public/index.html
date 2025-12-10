@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timestamp Microservice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #5d3fd3;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        .card {
+            background: #f9f9ff;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+        
+        h2 {
+            color: #5d3fd3;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            font-size: 1.5rem;
+        }
+        
+        code {
+            background: #e9e9ff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #5d3fd3;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px 0;
+            word-break: break-all;
+        }
+        
+        .example {
+            background: #f0f0ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .test-area {
+            background: #eef7ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .api-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .api-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> Timestamp Microservice</h1>
+            <p class="subtitle">FreeCodeCamp Back End Development and APIs Project</p>
+        </header>
+        
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> What is this?</h2>
+            <p>This is a microservice that converts dates between Unix timestamps and UTC strings. It's part of the FreeCodeCamp Back End Development certification.</p>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-code"></i> API Usage</h2>
+            <p><strong>Endpoint:</strong> <code>GET /api/:date?</code></p>
+            
+            <div class="example">
+                <p><strong>Example 1:</strong> Date string</p>
+                <code>https://your-project.glitch.me/api/2023-12-25</code>
+                <p><strong>Returns:</strong></p>
+                <code>{ "unix": 1703462400000, "utc": "Mon, 25 Dec 2023 00:00:00 GMT" }</code>
+            </div>
+            
+            <div class="example">
+                <p><strong>Example 2:</strong> Unix timestamp (milliseconds)</p>
+                <code>https://your-project.glitch.me/api/1451001600000</code>
+                <p><strong>Returns:</strong></p>
+                <code>{ "unix": 1451001600000, "utc": "Fri, 25 Dec 2015 00:00:00 GMT" }</code>
+            </div>
+            
+            <div class="example">
+                <p><strong>Example 3:</strong> Empty parameter (current time)</p>
+                <code>https://your-project.glitch.me/api/</code>
+                <p><strong>Returns current time:</strong></p>
+                <code>{ "unix": 1638316800000, "utc": "Tue, 30 Nov 2021 12:00:00 GMT" }</code>
+            </div>
+            
+            <div class="example">
+                <p><strong>Example 4:</strong> Invalid date</p>
+                <code>https://your-project.glitch.me/api/invalid-date</code>
+                <p><strong>Returns:</strong></p>
+                <code>{ "error": "Invalid Date" }</code>
+            </div>
+        </div>
+        
+        <div class="test-area">
+            <h2><i class="fas fa-vial"></i> Test the API</h2>
+            <p>Try entering a date below:</p>
+            
+            <div class="input-group">
+                <input type="text" id="dateInput" placeholder="Enter a date (e.g., 2023-12-25 or 1451001600000)">
+                <button onclick="testAPI()">Test API</button>
+            </div>
+            
+            <p>Or try these examples:</p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px;">
+                <button onclick="setExample('2023-12-25')" style="background: #4CAF50;">2023-12-25</button>
+                <button onclick="setExample('1451001600000')" style="background: #2196F3;">1451001600000</button>
+                <button onclick="setExample('')" style="background: #FF9800;">Current Time</button>
+                <button onclick="setExample('invalid')" style="background: #F44336;">Invalid Date</button>
+            </div>
+            
+            <div id="result">Results will appear here...</div>
+        </div>
+        
+        <footer>
+            <p>Built for <a href="https://www.freecodecamp.org/" target="_blank" class="api-link">FreeCodeCamp</a> • 
+               <a href="https://github.com/freeCodeCamp/boilerplate-project-timestamp/" target="_blank" class="api-link">GitHub Repository</a></p>
+            <p style="margin-top: 10px;">API Endpoint: <span id="apiUrl" class="api-link">Loading...</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // Mostrar la URL actual de la API
+        document.getElementById('apiUrl').textContent = window.location.origin + '/api/';
+        
+        // Función para establecer ejemplos
+        function setExample(date) {
+            document.getElementById('dateInput').value = date;
+            testAPI();
+        }
+        
+        // Función principal para probar la API
+        async function testAPI() {
+            const input = document.getElementById('dateInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            // Mostrar "probando..."
+            resultDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Testing API...';
+            resultDiv.style.color = '#666';
+            
+            try {
+                // Construir URL
+                let url = '/api/';
+                if (input !== '') {
+                    url += encodeURIComponent(input);
+                }
+                
+                // Hacer la petición
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                // Mostrar resultado bonito
+                resultDiv.innerHTML = `
+                    <strong>Request URL:</strong><br>
+                    <code>${window.location.origin}${url}</code><br><br>
+                    <strong>Response:</strong><br>
+                    <code>${JSON.stringify(data, null, 2)}</code>
+                `;
+                resultDiv.style.color = '#333';
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<strong>Error:</strong><br>${error.message}`;
+                resultDiv.style.color = '#F44336';
+            }
+        }
+        
+        // Probar la API al cargar la página (fecha actual)
+        window.onload = function() {
+            document.getElementById('dateInput').value = '';
+            testAPI();
+        };
+        
+        // Permitir Enter para probar
+        document.getElementById('dateInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testAPI();
+            }
+        });
+    </script>
+</body>
+</html>
